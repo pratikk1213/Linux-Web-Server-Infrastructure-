@@ -1,55 +1,165 @@
 # 04 – Apache Service Management
 
-## Overview
+## 1. Overview
 
-This section covers Apache HTTP Server service management on Red Hat Enterprise Linux (RHEL 9.1) using the `systemctl` command.
+This section documents the service management and administration of Apache HTTP Server (`httpd`) on Red Hat Enterprise Linux (RHEL 9.1).
 
-## Service Management
+The Apache service was managed using `systemctl`, the systemd service management utility. Various service operations were performed to verify service availability, control its execution, and configure automatic startup during system boot.
 
-Apache HTTP Server was managed using systemd to perform essential service operations, including starting, stopping, restarting, and checking service status.
+## 2. Starting the Apache Service
 
-### 1. Start Apache Service
+The Apache HTTP Server was started using the `systemctl start` command.
+
+**Command:**
 
 ```bash
 sudo systemctl start httpd
 ```
 
-### 2. Check Apache Service Status
+This command initializes the Apache HTTP Server and starts accepting HTTP requests.
+
+## 3. Verifying Apache Service Status
+
+After starting the service, its operational status was checked using the following command.
+
+**Command:**
 
 ```bash
 sudo systemctl status httpd
 ```
 
-Verified that the Apache service was active and running successfully.
+The service status was verified to ensure that Apache was running without errors.
 
-![Apache HTTP Server Service Status](../Screenshots/Service-Management/apache-service-status.png)
+**Expected Result:**
 
-### 3. Restart Apache Service
-
-```bash
-sudo systemctl restart httpd
+```text
+Active: active (running)
 ```
 
-Restarted the Apache service to verify successful service initialization.
+### Screenshot Evidence
 
-![Apache Service Restart](../Screenshots/Service-Management/apache-service-restart.png)
+![Apache HTTP Server Service Status](../Screenshots/04-Service-Management/02-Service-Status.png)
 
-### 4. Enable Apache at Boot
+## 4. Configuring Automatic Service Startup
+
+Apache was configured to start automatically whenever the RHEL operating system boots.
+
+**Command:**
 
 ```bash
 sudo systemctl enable httpd
 ```
 
-Configured Apache to start automatically whenever the RHEL system boots.
-
-Verify the configuration:
+To verify the automatic startup configuration, the following command was executed.
 
 ```bash
 sudo systemctl is-enabled httpd
 ```
 
-![Apache Automatic Startup Configuration](../Screenshots/Service-Management/apache-service-enabled.png)
+**Expected Result:**
 
-## Conclusion
+```text
+enabled
+```
 
-Successfully performed Apache HTTP Server service management using systemd on RHEL 9.1. Verified service status, restart functionality, and automatic startup configuration.
+This ensures that the Apache service is automatically initialized after system startup.
+
+### Screenshot Evidence
+
+![Apache Automatic Startup Configuration](../Screenshots/04-Service-Management/03-Service-Enable.png)
+
+## 5. Restarting the Apache Service
+
+The Apache service was restarted to verify that it could successfully stop and initialize again.
+
+**Command:**
+
+```bash
+sudo systemctl restart httpd
+```
+
+The service status was checked again after restarting.
+
+```bash
+sudo systemctl status httpd
+```
+
+**Expected Result:**
+
+```text
+Active: active (running)
+```
+
+### Screenshot Evidence
+
+![Apache Service Restart Verification](../Screenshots/04-Service-Management/04-Service-Restart.png)
+
+## 6. Stopping the Apache Service
+
+The Apache service was stopped to verify service control functionality.
+
+**Command:**
+
+```bash
+sudo systemctl stop httpd
+```
+
+The service status was checked to confirm that Apache had stopped successfully.
+
+```bash
+sudo systemctl status httpd
+```
+
+**Expected Result:**
+
+```text
+Active: inactive (dead)
+```
+
+### Screenshot Evidence
+
+![Apache Service Stop Verification](../Screenshots/04-Service-Management/05-Service-Stop.png)
+
+## 7. Final Service Verification
+
+After completing the service management operations, Apache was started again to restore normal web server functionality.
+
+**Commands:**
+
+```bash
+sudo systemctl start httpd
+sudo systemctl is-active httpd
+```
+
+**Expected Result:**
+
+```text
+active
+```
+
+This final verification confirmed that the Apache HTTP Server was operational.
+
+### Screenshot Evidence
+
+![Apache Final Active Service Verification](../Screenshots/04-Service-Management/06-Service-Active.png)
+
+## 8. Service Management Commands Reference
+
+| Command | Purpose |
+|---|---|
+| `systemctl start httpd` | Start Apache |
+| `systemctl stop httpd` | Stop Apache |
+| `systemctl restart httpd` | Restart Apache |
+| `systemctl reload httpd` | Reload Apache configuration |
+| `systemctl status httpd` | Check service status |
+| `systemctl enable httpd` | Enable automatic startup |
+| `systemctl is-enabled httpd` | Verify startup configuration |
+| `systemctl is-active httpd` | Verify running status |
+
+## 9. Conclusion
+
+Successfully performed Apache HTTP Server service management on Red Hat Enterprise Linux 9.1 using systemd.
+
+The practical implementation covered starting, stopping, restarting, monitoring, and enabling the Apache service at system boot.
+
+These operations provided hands-on experience with Linux service administration, systemd utilities, and basic web server maintenance.
